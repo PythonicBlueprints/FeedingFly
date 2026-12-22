@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FeedingFly: 108 days of bajra</title>
+<meta name="description" content="Log 108 days of feeding the birds bajra.">
+<meta name="theme-color" content="#e6edea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="today">
+    <h1>Bajra for the birds</h1>
+    <div class="ring">
+      <svg id="ring" viewBox="0 0 360 360" aria-hidden="true"></svg>
+      <p class="count"><strong id="fed">0</strong><span>of 108 days fed</span></p>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <button id="feed" class="primary" type="button"></button>
+    <button id="undo" class="link" type="button" hidden>Undo today</button>
+    <dl class="stats">
+      <div><dt>Days left</dt><dd id="left"></dd></div>
+      <div><dt>In a row</dt><dd id="streak"></dd></div>
+      <div><dt>Missed</dt><dd id="missed"></dd></div>
+    </dl>
+  </section>
+
+  <div class="side">
+    <section>
+      <div class="cal-head">
+        <h2 id="month"></h2>
+        <button id="prev" type="button" aria-label="Previous month">‹</button>
+        <button id="next" type="button" aria-label="Next month">›</button>
+      </div>
+      <div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div id="days" class="days"></div>
+      <p class="hint">Forgot to log a day? Tap it to add or remove it.</p>
+    </section>
+
+    <section>
+      <h2>Reminder</h2>
+      <label class="row" for="time">Remind me every day at
+        <input id="time" type="time" required></label>
+      <div id="calendar">
+        <p>Add it to your calendar and your phone will remind you even when this app is closed.</p>
+        <div class="buttons">
+          <a id="gcal" class="button" target="_blank" rel="noopener">Google Calendar</a>
+          <button id="ics" type="button">Apple or other calendar</button>
+        </div>
+        <p class="hint">In Google Calendar, check the event's notification is set to the time you want. If you change the time later, delete the old event and add it again.</p>
+      </div>
+      <label class="row check" for="notify">Also notify me while this app is open
+        <input id="notify" type="checkbox" role="switch"></label>
+      <p id="notify-msg" class="hint" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Your log</h2>
+      <p>It is saved only in this browser. Keep a backup in case you change phones or clear your data.</p>
+      <div class="buttons">
+        <button id="export" type="button">Save backup</button>
+        <button id="import" type="button">Restore backup</button>
+        <button id="reset" type="button" class="danger">Start over</button>
+      </div>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+      <p id="data-msg" class="hint" role="status"></p>
+    </section>
+  </div>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --bg: #e6edea; --panel: #f6f9f7; --ink: #18302c; --soft: #4d645f; --line: #c3d0cb;
+  --husk: #c2cfc9; --grain: #d99a06; --grain-ink: #231a02; --action: #14594c; --on-action: #fff; --danger: #a3301f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14211f; --panel: #1c2c29; --ink: #e7efec; --soft: #a3b8b2; --line: #38504a;
+    --husk: #354b46; --grain: #f0b429; --action: #8fd3c1; --on-action: #0c2620; --danger: #ff9b8a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", Roboto, system-ui, sans-serif; }
+main { max-width: 62rem; margin: auto; padding: max(1.25rem, env(safe-area-inset-top)) 1rem 2.5rem; display: grid; gap: 1.5rem; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 1.375rem; font-weight: 600; text-align: center; }
+h2 { font-size: 1.125rem; font-weight: 600; }
+.today { display: flex; flex-direction: column; align-items: center; }
+.ring { position: relative; width: min(100%, 22.5rem); margin: .75rem 0; }
+.ring svg { display: block; width: 100%; }
+.ring ellipse { fill: var(--husk); transition: fill .3s; }
+.ring ellipse.on { fill: var(--grain); }
+.count { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--soft); }
+.count strong { font-size: 5rem; line-height: 1; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.status { text-align: center; margin-bottom: 1rem; max-width: 26rem; }
+button, .button, input[type=time] { font: inherit; color: inherit; background: transparent; border: 1px solid var(--soft); border-radius: .5rem; min-height: 2.75rem; padding: .5rem .875rem; }
+button, .button { cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover:not(:disabled), .button:hover { border-color: var(--ink); }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--grain); outline-offset: 2px; }
+.primary { width: min(100%, 22.5rem); min-height: 3.5rem; font-size: 1.125rem; font-weight: 600; background: var(--action); color: var(--on-action); border-color: transparent; }
+.primary:disabled { background: transparent; color: var(--ink); border-color: var(--line); }
+.link { border: 0; color: var(--soft); text-decoration: underline; }
+.stats { display: flex; width: min(100%, 22.5rem); margin-top: 1rem; text-align: center; }
+.stats div { flex: 1; }
+.stats dt { color: var(--soft); font-size: .875rem; }
+.stats dd { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.side { display: grid; gap: 1rem; min-width: 0; }
+.side section { background: var(--panel); border-radius: .75rem; padding: 1rem; display: grid; gap: .75rem; min-width: 0; }
+.cal-head { display: flex; gap: .5rem; align-items: center; }
+.cal-head h2 { flex: 1; }
+.cal-head button { width: 2.75rem; padding: 0; font-size: 1.375rem; }
+.cal-head button:disabled { opacity: .35; }
+.week, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; text-align: center; }
+.week { font-size: .8125rem; color: var(--soft); }
+.days button { padding: 0; min-width: 0; border-color: transparent; font-variant-numeric: tabular-nums; }
+.days button.fed { background: var(--grain); color: var(--grain-ink); font-weight: 600; }
+.days button.now { border: 2px solid var(--ink); }
+.days button:disabled { color: var(--soft); opacity: .55; }
+.hint { font-size: .875rem; color: var(--soft); }
+.hint:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.check { flex-wrap: nowrap; border-top: 1px solid var(--line); padding-top: .75rem; min-height: 2.75rem; }
+.check input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--action); }
+#calendar { display: grid; gap: .75rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.danger { color: var(--danger); border-color: currentColor; }
+@media (min-width: 52rem) {
+  main { grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 2.5rem; align-items: start; }
+  .today { position: sticky; top: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
